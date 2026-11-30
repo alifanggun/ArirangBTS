@@ -1,0 +1,17 @@
+{
+  "name": "BTS WORLD TOUR ARIRANG",
+  "short_name": "BTS ARIRANG",
+  "description": "Fan-made BTS romanized lyrics and fanchant concert companion",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171619",
+  "theme_color": "#171619",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
