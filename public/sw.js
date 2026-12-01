@@ -57,19 +57,23 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Page navigations: cache-first (instant and reliable on a weak stadium connection), refreshed in the background.
+  // Next.js App Router uses RSC requests for client-side navigation. Let these
+  // requests reach the network unchanged; caching them cache-first can replay stale
+  // router payloads and make song navigation appear to hang.
+  if (request.headers.has('RSC') || url.searchParams.has('_rsc') || request.headers.has('Next-Url')) return;
+
+  // Document navigation: network-first, with a cached document only as an offline fallback.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-      const cached = (await cache.match(url.pathname, { ignoreSearch: true })) || (await cache.match(request, { ignoreSearch: true }));
-      const refresh = fetch(request).then(response => {
-        if (response && response.ok) cache.put(url.pathname, response.clone());
-        return response;
-      }).catch(() => undefined);
-      if (cached) { event.waitUntil(refresh); return cached; }
-      const fresh = await refresh;
-      if (fresh) return fresh;
-      return (await cache.match('/')) || Response.error();
+      try {
+        const fresh = await fetch(request);
+        if (fresh && fresh.ok) await cache.put(url.pathname, fresh.clone());
+        return fresh;
+      } catch {
+        const cached = await cache.match(url.pathname, { ignoreSearch: true });
+        return cached || (await cache.match('/')) || Response.error();
+      }
     })());
     return;
   }

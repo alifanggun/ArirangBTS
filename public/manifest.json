@@ -4,8 +4,8 @@
   "description": "Fan-made BTS romanized lyrics and fanchant concert companion",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#171619",
-  "theme_color": "#171619",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -17,13 +17,7 @@
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

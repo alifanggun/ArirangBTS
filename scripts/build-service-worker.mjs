@@ -22,7 +22,10 @@ async function files(directory) {
 }
 
 const staticFiles = (await files(staticDirectory)).map(path => `/_next/static/${relative(staticDirectory, path).split(sep).join('/')}`).sort();
-const shell = ['/', '/suggest', '/manifest.json', '/icon.svg', '/icon-192.png', '/icon-512.png', '/arirang-logo.png', ...songRoutes, ...staticFiles];
+// Precache only the app shell and immutable build assets. Song HTML/RSC routes
+// are fetched on demand so install/update does not download every page and stale
+// App Router payloads are never replayed from the document cache.
+const shell = ['/', '/suggest', '/manifest.json', '/icon.svg', '/icon-192.png', '/icon-512.png', '/arirang-logo.png', ...staticFiles];
 
 // The cache name changes whenever the precache list or lyric data changes, so old caches are replaced on update.
 const version = createHash('sha256').update(JSON.stringify(shell)).update(songsSource).digest('hex').slice(0, 10);
@@ -34,4 +37,4 @@ const generated = template
   .replace(/const CACHE_NAME = '[^']*';/, `const CACHE_NAME = '${cacheName}';`)
   .replace(/const PRECACHE_URLS = \[[\s\S]*?\];/, `const PRECACHE_URLS = ${JSON.stringify(shell, null, 2)};`);
 await writeFile(output, generated);
-console.log(`Service worker ${cacheName}: precache updated with ${shell.length} local URLs (${songRoutes.length} song routes).`);
+console.log(`Service worker ${cacheName}: precache updated with ${shell.length} local URLs (song routes fetched on demand).`);

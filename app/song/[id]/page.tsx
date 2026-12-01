@@ -57,7 +57,7 @@ export default function SongPage() {
         <p>Lyrics and fanchants are intended to be compiled from publicly available sources, including social media. All rights remain with their respective copyright owners. Accuracy is not guaranteed.</p>
         <p>For lyric corrections, missing songs, or other suggestions, please use the button below.</p>
         <a className="primary contact-button" href={contactHref}>Contact via Email</a>
-        <div className="footer-note">Made for ARMY, by ARMY.</div>
+        <div className="footer-note"><span className="footer-credit">Made for ARMY, by ARMY</span><span className="footer-author">-alifanggun-</span></div>
       </footer>
     </main>
   );
