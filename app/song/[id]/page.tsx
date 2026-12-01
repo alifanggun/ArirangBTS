@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { songs } from '@/data/songs';
+import { detailSubtitle } from '@/lib/format';
 
 const contactHref = 'mailto:alifikaas@gmail.com?subject=BTS%20PWA%20%E2%80%93%20Lyrics%20%26%20Setlist%20Suggestion';
 
@@ -20,24 +21,24 @@ export default function SongPage() {
     <main className="shell song-page">
       <div className="page-head">
         <Link href="/" className="back">‹</Link>
-        <div><strong>{song.title}</strong><small>SETLIST #{String(index + 1).padStart(2, '0')} · BTS · {song.album} ({song.year})</small></div>
+        <div><strong>{song.title.toUpperCase()}</strong><small>SETLIST #{String(index + 1).padStart(2, '0')} / {songs.length}</small></div>
       </div>
       <div className="eyebrow">BTS WORLD TOUR ARIRANG · JAKARTA</div>
       <h1 className="song-heading">{song.title}</h1>
-      <div className="meta">BTS · {song.album} ({song.year})</div>
+      <div className="meta">{detailSubtitle(song)}</div>
 
       <section className="lyric-card">
         <div className="eyebrow">LYRICS · ROMANIZED</div>
         <div className="legend">
           <span><i className="dot lyric-dot" />Lyrics</span>
-          <span><i className="dot fan-dot" />Fanchant</span>
-          <span><i className="dot together-dot" />Sing together</span>
+          <span><i className="dot fan-dot" />Shout loudly / fanchant</span>
+          <span><i className="dot together-dot" />Sing along</span>
         </div>
         {song.sections.map((section, sectionIndex) => (
           <div className="lyric-section" key={sectionIndex}>
-            <h3>{section.label}</h3>
+            {section.label && <h3>{section.label}</h3>}
             {section.lines.map((line, lineIndex) => (
-              <p className={`lyric-line ${line.kind === 'fanchant' ? 'fanchant' : line.kind === 'together' ? 'together' : ''}`} key={lineIndex}>{line.text}</p>
+              <p className={`lyric-line ${line.kind === 'fanchant' ? 'fanchant' : line.kind === 'together' ? 'together' : ''}`} key={lineIndex}>{line.spans ? line.spans.map((span, spanIndex) => <span className={span.kind === 'fanchant' ? 'fc-inline' : span.kind === 'together' ? 'tg-inline' : undefined} key={spanIndex}>{span.text}</span>) : line.text}</p>
             ))}
           </div>
         ))}
@@ -46,6 +47,7 @@ export default function SongPage() {
 
       <div className="bottom-nav">
         <Link href={`/song/${previous.id}`}>‹ Previous</Link>
+        <span className="position" aria-label={`Song ${index + 1} of ${songs.length}`}>{index + 1}/{songs.length}</span>
         <Link href={`/song/${next.id}`}>Next ›</Link>
       </div>
 
